@@ -1,0 +1,77 @@
+{
+  "name": "@tradejs/plugin-tardis",
+  "version": "0.1.0",
+  "description": "Replays historical Bybit USDT order books and trades from Tardis files to estimate market execution costs in TradeJS.",
+  "type": "module",
+  "packageManager": "yarn@4.13.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "keywords": [
+    "tradejs",
+    "trading",
+    "plugin",
+    "data-provider",
+    "backtesting",
+    "crypto",
+    "order-book",
+    "tardis",
+    "bybit",
+    "market-depth",
+    "execution-replay",
+    "ai",
+    "claude",
+    "codex"
+  ],
+  "homepage": "https://tradejs.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TradeJS-Dev/TradeJS-Plugin-Tardis"
+  },
+  "bugs": {
+    "url": "https://github.com/TradeJS-Dev/TradeJS-Plugin-Tardis/issues"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.ru.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "devDependencies": {
+    "@tradejs/types": "^3.1.30",
+    "@types/node": "^24",
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.2"
+  },
+  "scripts": {
+    "build": "tsup",
+    "format:check": "prettier --check .",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc -p ./tsconfig.json --noEmit",
+    "checks": "yarn format:check && yarn typecheck && yarn build && yarn test",
+    "prettify": "prettier --write .",
+    "prepack": "yarn build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "license": "MIT",
+  "author": "aleksnick (https://github.com/aleksnick)",
+  "peerDependencies": {
+    "@tradejs/types": "^3.1.30"
+  },
+  "prettier": {
+    "singleQuote": true
+  }
+}
